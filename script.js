@@ -607,61 +607,7 @@ countdownInterval = setInterval(
     1000
 );
 
-//countdown 2
 
-const targetDate2 = new Date("2026-10-25T03:00:00");
-
-function UpdateCountdown2() {
-    const sekarang2 = new Date().getTime();
-
-    const selisih2 = targetDate2 - sekarang2
-
-    const hari2 = Math.floor(
-        selisih2 / (1000 * 60 * 60 * 24)
-    );
-
-    const jam2 =  Math.floor(
-        (selisih2 / (1000 * 60 * 60)) % 24
-    );
-
-    const menit2 = Math.floor(
-        (selisih2 / (1000 * 60)) % 60
-    );
-
-    const detik2 = Math.floor(
-        (selisih2 / (1000)) % 60
-    );
-
-    document.getElementById("countdown-days2").textContent = 
-    String(hari2).padStart(2, "0");
-
-    document.getElementById("countdown-hours2").textContent =
-    String(jam2).padStart(2, "0");
-
-    document.getElementById("countdown-minutes2").textContent = 
-    String(menit2).padStart(2, "0");
-
-    document.getElementById("countdown-seconds2").textContent =
-    String(detik2).padStart(2, "0");
-
-    if (selisih2 <= 0) {
-        clearInterval(countdowninterval2);
-
-        document.getElementById("countdown-days2").textContent = "00";
-        document.getElementById("countdown-hours2").textContent = "00";
-        document.getElementById("countdown-minutes2").textContent = "00";
-        document.getElementById("countdown-seconds2").textContent = "00";
-    }
-}
-
-let countdowninterval2;
-
-UpdateCountdown2();
-
-countdowninterval2 = setInterval(
-    UpdateCountdown2,
-    1000
-);
 
 //statistik
 
@@ -726,4 +672,65 @@ buttonkegiatan.addEventListener("click", function(){
     grafik.classList.remove("animasi-ulang");
     void grafik.offsetWidth;
     grafik.classList.add("animasi-ulang");
+});
+
+
+
+// Intro sebelum masuk ke konten utama
+const introscreen = document.getElementById("intro-screen");
+const introenter = document.getElementById("intro-enter");
+const maincontent = document.getElementById("main-content");
+
+introenter.focus({ preventScroll: true });
+
+introenter.addEventListener("click", function () {
+    introenter.disabled = true;
+    introscreen.classList.add("is-loading");
+
+    const introloader = document.getElementById("intro-loader");
+    const introprogress = document.getElementById("intro-progress");
+    const introprogressbar = document.getElementById("intro-progress-bar");
+    const introprogresstext = document.getElementById("intro-progress-text");
+    const introlabel = document.getElementById("intro-loading-text");
+    const intronote = document.getElementById("intro-note");
+
+    introloader.hidden = false;
+    introprogress.focus({ preventScroll: true });
+    intronote.textContent = "Tunggu sebentar, pintu kelas sedang dibuka.";
+
+    let progress = 0;
+    const loadingInterval = window.setInterval(function () {
+        progress = Math.min(progress + 1.2, 100);
+        const roundedProgress = Math.floor(progress);
+
+        introprogressbar.style.width = `${progress}%`;
+        introprogresstext.textContent = `${roundedProgress}%`;
+        introprogress.setAttribute("aria-valuenow", String(roundedProgress));
+
+        if (progress < 35) {
+            introlabel.textContent = "Menyiapkan suasana kelas...";
+        } else if (progress < 72) {
+            introlabel.textContent = "Mengumpulkan cerita seru...";
+        } else if (progress < 100) {
+            introlabel.textContent = "Membuka pintu kelas...";
+        } else {
+            window.clearInterval(loadingInterval);
+            introlabel.textContent = "Siap, selamat datang!";
+
+            window.setTimeout(function () {
+                introscreen.setAttribute("aria-hidden", "true");
+                introscreen.classList.add("is-leaving");
+
+                const reducedmotion = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches;
+
+                window.setTimeout(function () {
+                    introscreen.hidden = true;
+                    document.body.classList.remove("intro-active");
+                    maincontent.focus({ preventScroll: true });
+                }, reducedmotion ? 0 : 550);
+            }, 240);
+        }
+    }, 18);
 });

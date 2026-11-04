@@ -4,15 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="yVmpKDWF6M1UAur2NxdoeUus-ca5rGnGaE4Rs-OZgmA" />    
+    <meta name="google-site-verification" content="yVmpKDWF6M1UAur2NxdoeUus-ca5rGnGaE4Rs-OZgmA" />
     <title>Web Kelas VI Necipat</title>
     <link rel="icon" type="image/jpeg" href="Icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
-<body>
-
+<body class="intro-active">
     <!-- Sidebar -->
 
     <nav class="sidebar hidden" id="sidebar">
@@ -22,7 +21,7 @@
             <p>KELAS VI NECIPAT</p>
         </div>
 
-        <a href="#home">
+        <a href="#home" class="nav-link">
 
 
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -38,7 +37,7 @@
             <span> Home</span>
 
         </a>
-        <a href="#jadwal">
+        <a href="#jadwal" class="nav-link">
 
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -53,7 +52,7 @@
 
             <span> Jadwal</span>
         </a>
-        <a href="#siswa">
+        <a href="#siswa" class="nav-link">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="icon icon-tabler icons-tabler-outline icon-tabler-users">
@@ -66,7 +65,7 @@
 
             <span> Siswa</span>
         </a>
-        <a href="#tugas">
+        <a href="#tugas" class="nav-link">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="icon icon-tabler icons-tabler-outline icon-tabler-book">
@@ -80,7 +79,7 @@
 
             <span> Tugas</span>
         </a>
-        <a href="#pengumuman">
+        <a href="#pengumuman" class="nav-link">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="icon icon-tabler icons-tabler-outline icon-tabler-speakerphone">
@@ -93,7 +92,7 @@
 
             <span> Pengumuman</span>
         </a>
-        <a href="#fun-games">
+        <a href="#fun-games" class="nav-link">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="icon icon-tabler icons-tabler-outline icon-tabler-device-gamepad-2">
@@ -111,23 +110,110 @@
 
         <button id="theme-toggle">🌙 Mode Gelap</button>
 
+        <!-- social links -->
+
+        <div class="link-sosial">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-brand-instagram">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+                <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" />
+                <path d="M17 7v.01" />
+            </svg>
+            <a href="https://www.instagram.com/ranzsensei79/">Instagram Dev</a>
+        </div>
+
+        <div class="link-sosial">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-brand-tiktok">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path
+                    d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" />
+            </svg>
+            <a href="https://www.tiktok.com/@r4nz_voidking">Tiktok Dev</a>
+        </div>
+
+        <!-- waktu-dgital -->
+
         <div class="jam-digital" id="jam-digital">00:00:00</div>
         <div class="tanggal-digital" id="tanggal-digital">1 januari 1111</div>
+
+        
     </nav>
 
     <button id="sidebar-toggle">☰</button>
 
 
     <!-- Konten Utama -->
-    <main class="content">
+    
+
+    <section class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title"
+        aria-describedby="intro-description">
+        <div class="intro-shell">
+            <header class="intro-topbar">
+                <div class="intro-brand">
+                    <img src="Icon.png" alt="icon doang sih9">
+                    <span>NECIPAT <span class="intro-brand-divider">/</span> CLASS VI</span>
+                </div>
+                <span class="intro-edition">OUR LITTLE UNIVERSE <span>•</span> 2026</span>
+            </header>
+
+            <div class="intro-main">
+                <div class="intro-copy">
+                    <p class="intro-eyebrow"><span></span> WELCOME TO OUR CLASS</p>
+                    <h1 id="intro-title">Ruang kecil,<br><span>cerita besar.</span></h1>
+                    <p class="intro-description" id="intro-description">
+                        Satu tempat buat kenal lebih dekat, berbagi cerita, dan menyimpan
+                        keseruan kelas VI Necipat.
+                    </p>
+                    <button class="intro-enter" id="intro-enter" type="button">
+                        <span>Masuk ke kelas</span><span class="intro-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <div class="intro-loader" id="intro-loader" hidden>
+                        <div class="intro-loader-label">
+                            <span id="intro-loading-text" aria-live="polite">Menyiapkan suasana kelas...</span>
+                            <span id="intro-progress-text">0%</span>
+                        </div>
+                        <div class="intro-progress-track" role="progressbar" aria-label="Loading simulasi"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="intro-progress" tabindex="0">
+                            <span id="intro-progress-bar"></span>
+                        </div>
+                    </div>
+                    <p class="intro-note" id="intro-note">Tempat kita, cerita kita.</p>
+                </div>
+
+                <div class="intro-visual" aria-hidden="true">
+                    <div class="intro-orbit intro-orbit-outer"></div>
+                    <div class="intro-orbit intro-orbit-inner"></div>
+                    <span class="intro-spark intro-spark-one">✳</span>
+                    <span class="intro-spark intro-spark-two">✦</span>
+                    <span class="intro-visual-tag intro-visual-tag-top">EST. WITH FRIENDS</span>
+                    <div class="intro-planet">
+                        <img src="Icon.png" alt="">
+                    </div>
+                    <span class="intro-visual-tag intro-visual-tag-bottom">KELAS VI NECIPAT</span>
+                    <span class="intro-visual-dot"></span>
+                </div>
+            </div>
+
+            <footer class="intro-footer">
+                <span>BUILT WITH <span class="intro-heart">♥</span> BY OUR CLASS</span>
+                <span>SCROLL LESS, MAKE MEMORIES MORE</span>
+            </footer>
+        </div>
+    </section>
+
+    <main class="content" id="main-content" tabindex="-1">
 
         <!-- HOME -->
         <section id="home" class="home">
             <h2>Selamat Datang!</h2>
             <p>
-                    Selamat datang di website kelas VI.
-                    Di sini anda bisa melihat informasi siswa,
-                    jadwal pelajaran, tugas, dan pengumuman kelas.
+                Selamat datang di website kelas VI.
+                Di sini anda bisa melihat informasi siswa,
+                jadwal pelajaran, tugas, dan pengumuman kelas.
             </p>
 
             <!--coundown 1-->
@@ -177,51 +263,7 @@
 
             </div>
 
-            <!--Countdown 2-->
-            <div class="countdown-widget">
 
-                <div class="countdown-title">
-
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="icon icon-tabler icons-tabler-outline icon-tabler-hourglass-high">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M6.5 7h11" />
-                        <path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1" />
-                        <path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1" />
-                    </svg>
-
-                    <div>
-                        <h2>Countdown</h2>
-                        <p>Devloper Pulang</p>
-                    </div>
-                </div>
-
-                <div class="countdown-time">
-
-                    <div class="countdown-box">
-                        <strong id="countdown-days2">00</strong>
-                        <span>Hari</span>
-                    </div>
-
-                    <div class="countdown-box">
-                        <strong id="countdown-hours2">00</strong>
-                        <span>Jam</span>
-                    </div>
-
-                    <div class="countdown-box">
-                        <strong id="countdown-minutes2">00</strong>
-                        <span>Menit</span>
-                    </div>
-
-                    <div class="countdown-box">
-                        <strong id="countdown-seconds2">00</strong>
-                        <span>Detik</span>
-                    </div>
-
-                </div>
-
-            </div>
             <!--home ifno-->
 
             <div class="home-info">
@@ -230,12 +272,12 @@
                     <h2>Siswa</h2>
                     <p>Daftar siswa kelas VI.</p>
                     <a href="#siswa">Lihat Siswa</a>
-                    
+
                 </div>
 
                 <div class="info-card">
                     <h2>Jadwal</h2>
-                    <p>Lihat jadwal pelajaran setiap hari.</p> 
+                    <p>Lihat jadwal pelajaran setiap hari.</p>
                     <a href="#jadwal">Lihat Jadwal</a>
                 </div>
 
@@ -246,7 +288,7 @@
                 </div>
 
                 <div class="info-card">
-                    <h2>Pengumuman</h2> 
+                    <h2>Pengumuman</h2>
                     <p>Lihat informasi terbaru dari kelas.</p>
                     <a href="#pengumuman">Lihat Pengumuman</a>
                 </div>
