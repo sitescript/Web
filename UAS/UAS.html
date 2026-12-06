@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#141518">
+    <title>UAS selesai — waktunya bernapas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="UAS.css">
+    <script src="UAS.js" defer></script>
+</head>
+
+<body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="app" id="deck">
+        <div class="confetti-layer" aria-hidden="true"></div>
+        <header class="top">
+            <div class="brand">
+                <span class="mark" aria-hidden="true">✳</span>
+                <span>Catatan Akhir Semester</span>
+            </div>
+            <span class="season">UAS / Selesai</span>
+        </header>
+
+        <main class="main" aria-live="polite">
+            <div class="ambient" aria-hidden="true"></div>
+
+            <section class="slide active" id="slide1" aria-label="Slide 1 dari 6" aria-hidden="false">
+                <p class="eyebrow">Satu bab sudah selesai</p>
+                <h1 class="title">UAS.<br><span class="soft">Akhirnya.</span></h1>
+                <p class="copy">Kamu sudah melewati hari-hari belajar, rasa gugup, dan ujian yang menantang. Semua
+                    lembar sudah dikumpulkan—sekarang, boleh banget merasa bangga pada dirimu sendiri.</p>
+                <span class="tiny">Kamu berhasil sampai sini</span>
+                <div class="personal">
+                    <label>Nama
+                        <input id="nama" type="text" placeholder="Namamu" maxlength="28" autocomplete="given-name">
+                    </label>
+                    <label>Kelas
+                        <input id="kelas" type="text" placeholder="Contoh: IX-A" maxlength="14">
+                    </label>
+                    <button class="start-button" id="btn-submit" type="button">Lanjut <span
+                            aria-hidden="true">→</span></button>
+                </div>
+            </section>
+
+            <section class="slide" id="slide2" aria-label="Slide 2 dari 6" aria-hidden="true">
+                <p class="eyebrow">Untuk kamu, <span id="nama-sapaan">teman hebat</span></p>
+                <h2 class="title">Selamat,<br><span class="soft" id="sambutan">kamu berhasil.</span></h2>
+                <p class="copy">Satu perjalanan belajar sudah kamu tuntaskan. Beri dirimu waktu untuk bernapas dan
+                    menikmati hasil dari semua usaha yang sudah kamu berikan.</p>
+                <span class="tiny class-badge" id="class-badge" hidden></span>
+            </section>
+
+            <section class="slide" id="slide3" aria-label="Slide 3 dari 6" aria-hidden="true">
+                <p class="eyebrow">Momen yang pantas dirayakan</p>
+                <h2 class="title">UAS.<br><span class="soft">Akhirnya.</span></h2>
+                <p class="copy">Semua lembar sudah dikumpulkan. Rasa gugup, hari-hari belajar, dan ujian yang
+                    menantang berhasil kamu lewati—kamu boleh bangga pada dirimu sendiri.</p>
+                <span class="tiny">Kamu berhasil sampai sini, <span class="personal-name">teman hebat</span></span>
+            </section>
+
+            <section class="slide" id="slide4" aria-label="Slide 4 dari 6" aria-hidden="true">
+                <p class="eyebrow">Hitung mundur dimulai</p>
+                <div class="number-row">
+                    <span class="big-number">01</span>
+                    <span class="number-label">Fase berikutnya<br>segera tiba</span>
+                </div>
+                <h2 class="title title-secondary">Rapor, lalu<br><span class="soft">libur panjang.</span></h2>
+                <p class="copy">Sebentar lagi pembagian rapor. Apa pun hasilnya, itu hanya satu bagian dari
+                    perjalananmu—bukan ukuran seluruh usaha dan perkembanganmu. Setelah itu: liburan.</p>
+            </section>
+
+            <section class="slide" id="slide5" aria-label="Slide 5 dari 6" aria-hidden="true">
+                <p class="eyebrow">Agenda paling penting</p>
+                <h2 class="title">Tidak ada<br><span class="soft">alarm pagi.</span></h2>
+                <p class="copy">Bangun lebih santai, lakukan hal yang kamu suka, temui orang tersayang, atau nikmati
+                    waktu kosong. Istirahat juga bagian dari bertumbuh.</p>
+                <div class="holiday-line">
+                    <span>01 — Istirahat</span>
+                    <span>02 — Waktu untukmu</span>
+                    <span>03 — Ulangi</span>
+                </div>
+            </section>
+
+            <section class="slide" id="slide6" aria-label="Slide 6 dari 6" aria-hidden="true">
+                <p class="eyebrow">Untuk dirimu sendiri</p>
+                <h2 class="title">Kamu sudah<br><span class="soft">melakukan yang terbaik.</span></h2>
+                <p class="copy">Terima kasih sudah bertahan dan terus mencoba. Sambut rapor dengan hati terbuka—kamu
+                    selalu bisa tumbuh lagi. Hari ini, rayakan dirimu dan nikmati jeda.</p>
+                <span class="tiny">Selamat menikmati jeda ✳</span>
+                <a class="home-return" href="../index.html"><span aria-hidden="true">←</span> Kembali ke halaman utama</a>
+            </section>
+        </main>
+
+        <div class="bottomline" aria-hidden="true"></div>
+        <footer class="footer">
+            <div class="progress" role="group" aria-label="Pilih slide">
+                <button class="dot active" type="button" aria-label="Slide 1" aria-current="true"></button>
+                <button class="dot" type="button" aria-label="Slide 2"></button>
+                <button class="dot" type="button" aria-label="Slide 3"></button>
+                <button class="dot" type="button" aria-label="Slide 4"></button>
+                <button class="dot" type="button" aria-label="Slide 5"></button>
+                <button class="dot" type="button" aria-label="Slide 6"></button>
+                <span class="slide-count" id="count">01 / 06</span>
+            </div>
+            <span class="hint">Gunakan ← → atau geser</span>
+            <div class="controls">
+                <button class="nav" id="prev" type="button" aria-label="Slide sebelumnya">←</button>
+                <button class="nav" id="next" type="button" aria-label="Slide berikutnya">→</button>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

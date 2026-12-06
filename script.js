@@ -696,7 +696,7 @@ introenter.addEventListener("click", function () {
 
     introloader.hidden = false;
     introprogress.focus({ preventScroll: true });
-    intronote.textContent = "Tunggu sebentar, pintu kelas sedang dibuka.";
+    intronote.textContent = "Tunggu sebentar, Akses menuju server sedang dibuka.";
 
     let progress = 0;
     const loadingInterval = window.setInterval(function () {
@@ -708,11 +708,11 @@ introenter.addEventListener("click", function () {
         introprogress.setAttribute("aria-valuenow", String(roundedProgress));
 
         if (progress < 35) {
-            introlabel.textContent = "Menyiapkan suasana kelas...";
+            introlabel.textContent = "Menyiapkan Variabel...";
         } else if (progress < 72) {
-            introlabel.textContent = "Mengumpulkan cerita seru...";
+            introlabel.textContent = "Mengumpulkan Data Variabel...";
         } else if (progress < 100) {
-            introlabel.textContent = "Membuka pintu kelas...";
+            introlabel.textContent = "Mengakses Server...";
         } else {
             window.clearInterval(loadingInterval);
             introlabel.textContent = "Siap, selamat datang!";
@@ -733,4 +733,80 @@ introenter.addEventListener("click", function () {
             }, 240);
         }
     }, 18);
+});
+
+// Draggable shortcut to the UAS page
+const uasFloat = document.getElementById("uas-float");
+let uasDragState = null;
+let suppressUasClick = false;
+
+uasFloat.addEventListener("pointerdown", function (event) {
+    if (!event.isPrimary || event.button !== 0) {
+        return;
+    }
+
+    const bounds = uasFloat.getBoundingClientRect();
+    uasDragState = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        left: bounds.left,
+        top: bounds.top,
+        moved: false
+    };
+
+    uasFloat.setPointerCapture(event.pointerId);
+});
+
+uasFloat.addEventListener("pointermove", function (event) {
+    if (!uasDragState || event.pointerId !== uasDragState.pointerId) {
+        return;
+    }
+
+    const deltaX = event.clientX - uasDragState.startX;
+    const deltaY = event.clientY - uasDragState.startY;
+
+    if (!uasDragState.moved && Math.hypot(deltaX, deltaY) > 6) {
+        uasDragState.moved = true;
+        uasFloat.classList.add("is-dragging");
+    }
+
+    if (!uasDragState.moved) {
+        return;
+    }
+
+    const maxLeft = window.innerWidth - uasFloat.offsetWidth;
+    const maxTop = window.innerHeight - uasFloat.offsetHeight;
+    const left = Math.min(Math.max(uasDragState.left + deltaX, 0), maxLeft);
+    const top = Math.min(Math.max(uasDragState.top + deltaY, 0), maxTop);
+
+    uasFloat.style.left = `${left}px`;
+    uasFloat.style.top = `${top}px`;
+    uasFloat.style.right = "auto";
+    uasFloat.style.bottom = "auto";
+});
+
+uasFloat.addEventListener("pointerup", function (event) {
+    if (!uasDragState || event.pointerId !== uasDragState.pointerId) {
+        return;
+    }
+
+    if (uasDragState.moved) {
+        suppressUasClick = true;
+        uasFloat.classList.remove("is-dragging");
+    }
+
+    uasDragState = null;
+});
+
+uasFloat.addEventListener("pointercancel", function () {
+    uasDragState = null;
+    uasFloat.classList.remove("is-dragging");
+});
+
+uasFloat.addEventListener("click", function (event) {
+    if (suppressUasClick) {
+        event.preventDefault();
+        suppressUasClick = false;
+    }
 });
